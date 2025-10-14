@@ -4,11 +4,13 @@ import { Provider } from "react-redux";
 import { store, AppDispatch } from "./src/store"; // Import your Redux store
 import AppNavigator from "./src/navigation/AppNavigator"; // Your main navigator
 import { NavigationContainer } from "@react-navigation/native";
-import { useDispatch } from "react-redux"; // Import useDispatch to use thunks
+import { useDispatch } from "react-redux";
 import { loadUserFromToken } from "./src/store/authSlice";
 import { StatusBar } from "expo-status-bar";
+import QueryClientProvider from "./src/providers/QueryClientProvider";
+import OfflineBanner from "./src/components/common/OfflineBanner/OfflineBanner";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 
-// Component to handle initial app load logic (like token validation)
 const AppInitializer = () => {
   const dispatch = useDispatch<AppDispatch>();
 
@@ -23,10 +25,15 @@ const AppInitializer = () => {
 export default function App() {
   return (
     <Provider store={store}>
-      <NavigationContainer>
-        <AppInitializer />
-        <StatusBar style="auto" />
-      </NavigationContainer>
+      <QueryClientProvider>
+        <SafeAreaProvider>
+          <NavigationContainer>
+            <AppInitializer />
+            <StatusBar style="auto" />
+          </NavigationContainer>
+          <OfflineBanner />
+        </SafeAreaProvider>
+      </QueryClientProvider>
     </Provider>
   );
 }

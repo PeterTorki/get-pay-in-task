@@ -59,7 +59,6 @@ export const getProductsByCategory = async (categoryName: string): Promise<Produ
 };
 
 export const deleteProduct = async (productId: number): Promise<{ isDeleted: boolean }> => {
-  // Although DummyJSON says DELETE, it acts like a POST/PUT for simulation
   const response = await dummyJsonApi.delete<{ isDeleted: boolean }>(`/products/${productId}`);
   return response.data;
 };
