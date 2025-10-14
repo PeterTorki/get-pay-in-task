@@ -34,9 +34,10 @@ export const loginUser = createAsyncThunk(
   async (credentials: LoginCredentials, { rejectWithValue }) => {
     try {
       const response = await apiLogin(credentials);
-
+      storeAuthToken(response.accessToken);
       storeUserId(response.id);
       const isSuperadminUser = credentials.username === "superadmin";
+      console.log("isSuperAdmin", isSuperadminUser);
       storeIsSuperadmin(isSuperadminUser);
       return { user: response, token: response.accessToken, isSuperadmin: isSuperadminUser };
     } catch (error: any) {
