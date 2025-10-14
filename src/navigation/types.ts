@@ -1,15 +1,16 @@
+// src/navigation/types.ts
 import { NavigatorScreenParams } from "@react-navigation/native";
 
 export type MainTabParamList = {
   AllProducts: undefined;
-  Category: { categoryName: string } | undefined;
+  Category: { categoryName?: string };
 };
 
 export type AuthStackParamList = {
   Login: undefined;
 };
 
-export type RootStackParamList = {
-  AuthStack: NavigatorScreenParams<AuthStackParamList>;
-  MainTabs: NavigatorScreenParams<MainTabParamList>;
+export type AppStackParamList = {
+  Auth: NavigatorScreenParams<AuthStackParamList>;
+  Main: NavigatorScreenParams<MainTabParamList>;
 };
